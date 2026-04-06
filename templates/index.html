@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshFruit Market</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>🍓 FreshFruit Market</h1>
+      <p>Your frontend-only fruit e-commerce demo</p>
+      <button id="cart-toggle" class="cart-button">🛒 Cart (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2>Shop Seasonal Fruits</h2>
+        <p>Beautiful UI + browser-only cart logic (no backend checkout).</p>
+      </section>
+
+      <section id="product-grid" class="product-grid"></section>
+    </main>
+
+    <aside id="cart-panel" class="cart-panel hidden" aria-live="polite">
+      <h3>Your Cart</h3>
+      <ul id="cart-items"></ul>
+      <p class="cart-total">Total: $<span id="cart-total">0.00</span></p>
+      <button id="clear-cart" class="secondary">Clear Cart</button>
+      <button class="primary" disabled title="Frontend demo only">Checkout (Demo)</button>
+    </aside>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
